@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plant_care — five slides, five minutes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme">
+<style>
+  :root {
+    --green: #2f7d3a;
+    --green-bg: #e3f3e5;
+    --ink: #23302a;
+    --muted: #66746b;
+    --line: #d7ded9;
+    --bg: #f6f8f5;
+  }
+  .reveal { font-family: system-ui, "Segoe UI", sans-serif; color: var(--ink); }
+  .reveal .slides { text-align: left; }
+  .reveal .slides section { background: var(--bg); }
+  .reveal h1, .reveal h2, .reveal h3 {
+    font-family: system-ui, "Segoe UI", sans-serif;
+    color: var(--green);
+    text-transform: none;
+    letter-spacing: -0.01em;
+  }
+  .reveal ul { font-size: 0.85em; line-height: 1.45; }
+  .reveal li { margin-bottom: 0.5em; }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 0.6em;
+  }
+  .logo .care { font-weight: 400; color: var(--muted); }
+  .logo .leaf { display: inline-block; width: .85em; text-align: center; }
+  .logo .leaf svg { width: 1em; height: 1em; vertical-align: -.16em; }
+  .tag {
+    display: inline-block;
+    font-size: 0.5em;
+    font-weight: 600;
+    color: var(--green);
+    background: var(--green-bg);
+    border-radius: 999px;
+    padding: 0.25em 0.9em;
+    margin-bottom: 0.6em;
+  }
+  .shots { display: flex; gap: 1rem; margin-top: 0.6em; flex-wrap: wrap; }
+  .shots img {
+    max-height: 320px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+  }
+  .steps { display: flex; flex-direction: column; gap: 0.35em; font-size: 0.72em; }
+  .step {
+    border-left: 4px solid var(--line);
+    padding: 0.3em 0.9em;
+  }
+  .step.veto { border-left-color: #c0392b; }
+  .step.fix { border-left-color: var(--green); }
+  .quote {
+    font-style: italic;
+    color: var(--muted);
+  }
+  .closing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+  }
+  .closing a {
+    font-size: 1.1em;
+    color: var(--green);
+    word-break: break-all;
+  }
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <section>
+      <span class="logo" aria-hidden="true">plant<span class="leaf"><svg viewBox="0 0 26 26" fill="none"><path d="M13 23C13 23 6 20.5 6 13.5C6 8.5 9.5 5 13 3C16.5 5 20 8.5 20 13.5C20 20.5 13 23 13 23Z" fill="currentColor"/><path d="M13 23V9" stroke="#1d4a24" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="care">care</span></span>
+      <span class="tag">1 / 5 — for whom, and why</span>
+      <h2>A watering tracker for someone who forgets</h2>
+      <ul>
+        <li>For me: I have several houseplants spread across rooms, and I was either forgetting to water them or mentally re-computing "how many days since I last watered this one" every time.</li>
+        <li>My phone always has internet and the Google Calendar app — my computer is not on every day.</li>
+        <li><strong>plant_care</strong> pushes real Google Calendar reminders to my phone, grouped by room, and the estimate itself adjusts from how my own plants actually react (not one fixed number per species).</li>
+      </ul>
+    </section>
+
+    <section>
+      <span class="tag">2 / 5 — the demo</span>
+      <h2>A real run</h2>
+      <div class="shots">
+        <img src="../images/landing-page.png" alt="The real landing page: three room groups plus All, each with a plant count">
+        <img src="../images/calendar-week.png" alt="A real Google Calendar week view with plant_care watering reminders on it">
+      </div>
+      <ul style="margin-top:0.8em">
+        <li>Rooms become groups; each group's plants get their own scoped view and their own Upcoming list.</li>
+        <li>Every plant's next watering is a real all-day Google Task — ticking it off on my phone resets its countdown, no app interaction needed.</li>
+      </ul>
+    </section>
+
+    <section>
+      <span class="tag">3 / 5 — why it works</span>
+      <h2>A check that shows I was in control</h2>
+      <p style="font-size:0.75em; color:var(--muted); margin-top:-0.4em;">Every decision in this project is logged in <code>PLANNING_LOG.md</code> as "decided by me" or "decided by Claude" — here's that check catching something, on day one.</p>
+      <div class="steps">
+        <div class="step fix"><strong>Claude's plan:</strong> a full daily-email reminder system — 8:00 summary email, watering confirmation email, checked every minute, retried every 15 minutes on failure.</div>
+        <div class="step veto"><strong>I vetoed it:</strong> <span class="quote">"my computer is not on every day, but my phone almost always has internet and the Google Calendar app."</span></div>
+        <div class="step fix"><strong>I redirected it:</strong> drop email entirely, use a real Google Task per plant that I tick off on my phone — this is still the architecture today.</div>
+      </div>
+    </section>
+
+    <section>
+      <span class="tag">4 / 5 — what I learned</span>
+      <h2>Be precise, or the AI decides for you</h2>
+      <p style="font-size:0.75em; color:var(--muted); margin-top:-0.4em;">My request was just: "put a motivational daily tip in the header." I didn't say where or how — so the AI decided, alone, four times.</p>
+      <div class="steps">
+        <div class="step veto">1. Placed between the header and the page toolbar → broke the header's layout I'd just approved.</div>
+        <div class="step veto">2. Moved above the header entirely → "looks completely silly," floating with no visual link to anything.</div>
+        <div class="step veto">3. Nested inside the header, own row, no background → invisible change, I kept seeing "nothing happened."</div>
+        <div class="step veto">4. Gave the header a solid white background → still didn't like it.</div>
+        <div class="step fix">5. Only once <strong>I</strong> specified the exact layout (transparent background, same row as logo/nav, centered) did it work — in one try.</div>
+      </div>
+    </section>
+
+    <section>
+      <span class="tag">5 / 5 — what's next</span>
+      <h2>What's next</h2>
+      <ul>
+        <li><strong>Care history &amp; charts</strong> — past waterings and a photo timeline, visualized over time.</li>
+        <li><strong>Season-aware watering correction</strong> — adjust each plant's interval by season instead of one fixed number per species all year.</li>
+        <li><strong>A bigger plant catalog</strong> — grow the ~40–50 species hand-built list (built after the Perenual API's free tier turned out unusable) with more species and more accurate care data.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="closing">
+        <span class="logo" aria-hidden="true">plant<span class="leaf"><svg viewBox="0 0 26 26" fill="none"><path d="M13 23C13 23 6 20.5 6 13.5C6 8.5 9.5 5 13 3C16.5 5 20 8.5 20 13.5C20 20.5 13 23 13 23Z" fill="currentColor"/><path d="M13 23V9" stroke="#1d4a24" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="care">care</span></span>
+        <p><a href="https://github.com/esst-prog2/plant_care" target="_blank" rel="noopener">github.com/esst-prog2/plant_care</a></p>
+        <p style="font-size:0.6em; color:var(--muted)"><a href="https://esst-prog2.github.io/plant_care/" target="_blank" rel="noopener">esst-prog2.github.io/plant_care</a></p>
+      </div>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    controls: true,
+    progress: true,
+    center: true,
+    transition: 'slide'
+  });
+</script>
+</body>
+</html>
