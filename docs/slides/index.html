@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plant_care — five slides, five minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<style>
+  :root {
+    --green: #2f7d3a;
+    --green-dark: #1d4a24;
+    --green-mid: #4d8b57;
+    --green-bg: #e3f3e5;
+    --red: #c0392b;
+    --ink: #23302a;
+    --muted: #66746b;
+    --line: #d7ded9;
+    --bg: #f6f8f5;
+  }
+  html, body { background: var(--bg); }
+  .reveal { font-family: 'Inter', system-ui, "Segoe UI", sans-serif; color: var(--ink); font-size: 26px; }
+  .reveal .slides { text-align: left; }
+  .reveal .slides section {
+    background: linear-gradient(135deg, var(--bg) 0%, var(--green-bg) 140%);
+    border-radius: 14px;
+    padding: 50px 64px;
+    box-sizing: border-box;
+    overflow: hidden;
+    height: 100%;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  @keyframes blobBreatheA {
+    0%, 100% { transform: scale(1); opacity: 0.07; }
+    50% { transform: scale(1.1); opacity: 0.11; }
+  }
+  @keyframes blobBreatheB {
+    0%, 100% { transform: scale(1); opacity: 0.06; }
+    50% { transform: scale(1.12); opacity: 0.095; }
+  }
+  .reveal .slides section::after {
+    content: "";
+    position: absolute;
+    right: -50px;
+    bottom: -70px;
+    width: 300px;
+    height: 300px;
+    background: var(--green);
+    opacity: 0.07;
+    border-radius: 44% 56% 60% 40% / 50% 45% 55% 50%;
+    pointer-events: none;
+    animation: blobBreatheA 9s ease-in-out infinite;
+  }
+  .reveal .slides section::before {
+    content: "";
+    position: absolute;
+    left: -70px;
+    top: -90px;
+    width: 220px;
+    height: 220px;
+    background: var(--green-mid);
+    opacity: 0.06;
+    border-radius: 50% 50% 38% 62% / 55% 45% 55% 45%;
+    pointer-events: none;
+    animation: blobBreatheB 11s ease-in-out infinite;
+  }
+  .content { position: relative; z-index: 1; width: 100%; max-width: 1040px; text-align: left; }
+  .reveal h1, .reveal h2, .reveal h3 {
+    font-family: 'Poppins', system-ui, "Segoe UI", sans-serif;
+    color: var(--green-dark);
+    text-transform: none;
+    letter-spacing: -0.01em;
+    text-shadow: none;
+  }
+  .reveal h2 { font-size: 34px; margin: 0 0 18px; font-weight: 700; }
+  .reveal h2 .accent { color: var(--green); }
+  .reveal p { font-size: 18px; line-height: 1.5; }
+  .reveal ul { font-size: 19px; line-height: 1.45; margin: 0; padding-left: 0; list-style: none; max-width: 42em; }
+  .reveal li { margin-bottom: 10px; padding-left: 28px; position: relative; }
+  .reveal li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .reveal a { color: var(--green); }
+  .reveal .controls { color: var(--green); }
+  .reveal .progress { color: var(--green); height: 4px; }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 14px;
+  }
+  .logo .care { font-weight: 400; color: var(--muted); }
+  .logo .leaf { display: inline-block; width: .85em; text-align: center; }
+  @keyframes leafPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(-5deg); }
+  }
+  .logo .leaf svg { width: 1em; height: 1em; vertical-align: -.16em; transform-origin: 50% 80%; animation: leafPulse 3.4s ease-in-out infinite; }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: var(--green);
+    border-radius: 999px;
+    padding: 5px 16px;
+    margin-bottom: 16px;
+  }
+  .lede { font-size: 17px; color: var(--muted); margin: -8px 0 20px; max-width: 42em; }
+
+  /* --- cover slide --- */
+  .cover { text-align: center; }
+  .cover .logo { font-size: 50px; justify-content: center; margin-bottom: 18px; }
+  .cover h1 { font-size: 26px; font-weight: 500; color: var(--muted); margin: 0; }
+
+  /* --- hero (slide 1): two columns --- */
+  .hero { display: flex; align-items: center; gap: 48px; }
+  .hero-text { flex: 1.2; min-width: 0; }
+  .hero-visual { flex: none; width: 260px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .hero-visual .halo {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: var(--green-bg);
+  }
+  .hero-visual svg { width: 170px; height: auto; position: relative; }
+
+  /* --- demo slide: device-frame screenshots --- */
+  .frame { flex: 1; min-width: 0; }
+  .frame .bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    background: #e9ece8;
+    border-bottom: 1px solid var(--line);
+    padding: 7px 10px;
+  }
+  .frame .bar span { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .frame .bar span:nth-child(1) { background: #e8958a; }
+  .frame .bar span:nth-child(2) { background: #e8cf8a; }
+  .frame .bar span:nth-child(3) { background: #9bcf9f; }
+
+  .demo-stage { display: flex; gap: 32px; align-items: center; justify-content: center; position: relative; height: 576px; }
+
+  .monitor { flex: 1.5; display: flex; flex-direction: column; align-items: center; transition: opacity .22s ease; }
+  .js-hidden { opacity: 0 !important; pointer-events: none; position: absolute !important; }
+  .monitor .bezel {
+    width: 100%;
+    box-sizing: border-box;
+    background: #23272b;
+    border-radius: 18px;
+    padding: 14px 14px 18px;
+    box-shadow: 0 22px 40px rgba(0,0,0,.3);
+  }
+  .monitor .neck { width: 44px; height: 24px; background: #30353a; }
+  .monitor .base { width: 160px; height: 13px; background: #1c1f22; border-radius: 7px; margin-top: -1px; }
+
+  .browser-frame {
+    background: #fff;
+    border: 2px solid var(--green-dark);
+    border-radius: 14px;
+    box-shadow: 0 16px 34px rgba(29,74,36,.16), 0 2px 8px rgba(0,0,0,.05);
+    overflow: hidden;
+  }
+  .bstage { position: relative; height: 480px; background: #fff; }
+  .bslide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #fff;
+  }
+  .bslide img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+  .bslide .imgwrap { position: relative; display: inline-block; line-height: 0; }
+  .bslide .imgwrap img { display: block; max-width: 460px; max-height: 430px; width: auto; height: auto; }
+  .bslide .label {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--green);
+    padding: 4px 12px;
+    border-radius: 999px;
+    z-index: 2;
+  }
+  .click-point { position: absolute; width: 24px; height: 24px; margin: -4px 0 0 -4px; z-index: 4; }
+  .click-point .cursor-arrow {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.35));
+    opacity: 0;
+  }
+  .click-point .ring {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  @keyframes cursorMove {
+    0% { transform: translate(-22px, -18px) scale(1); opacity: 0; }
+    55% { transform: translate(0, 0) scale(1); opacity: 1; }
+    72% { transform: scale(0.8); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes clickPing {
+    0% { box-shadow: 0 0 0 0 rgba(47,125,58,.55); }
+    70% { box-shadow: 0 0 0 20px rgba(47,125,58,0); }
+    100% { box-shadow: 0 0 0 0 rgba(47,125,58,0); }
+  }
+  .fragment.visible .click-point .cursor-arrow { animation: cursorMove .85s ease-out .15s forwards; }
+  .fragment.visible .click-point .ring { animation: clickPing 1s ease-out .75s 1; }
+
+  .phone {
+    flex: none;
+    width: 192px;
+    height: 396px;
+    background: #1b1b1b;
+    border-radius: 38px;
+    padding: 12px;
+    box-sizing: border-box;
+    position: relative;
+    box-shadow: 0 14px 30px rgba(0,0,0,.28);
+    transition: opacity .22s ease;
+  }
+  .phone .notch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 67px;
+    height: 8px;
+    border-radius: 4px;
+    background: #000;
+    z-index: 2;
+  }
+  .phone .pscreen {
+    position: absolute;
+    inset: 12px;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .phone .pscreen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .phone .notif {
+    position: absolute;
+    top: 36px;
+    left: 20px;
+    right: 20px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: 0 6px 16px rgba(0,0,0,.25);
+    z-index: 3;
+  }
+  .phone .notif::before { content: "💧 "; }
+
+  .title-card {
+    position: absolute;
+    inset: 0;
+    background: var(--green-bg);
+    color: var(--green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 68px;
+    font-weight: 700;
+    border-radius: 16px;
+    z-index: 10;
+    text-align: center;
+    padding: 0 20px;
+  }
+  .title-card.fade-in-then-out.current-fragment { transition: none; }
+
+  .intro-scene {
+    position: absolute;
+    inset: 0;
+    background: var(--green-bg);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    z-index: 11;
+    transition: opacity .5s ease;
+  }
+  .intro-scene svg { width: 330px; height: auto; }
+  .intro-scene p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--green-dark);
+    text-align: center;
+    margin: 0;
+    max-width: 80%;
+  }
+
+  .water-scene {
+    position: absolute;
+    inset: 0;
+    background: var(--green-bg);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9;
+  }
+  .water-scene.fade-in-then-out.current-fragment { transition: none; }
+  .water-scene.fade-in-then-out.visible:not(.current-fragment) {
+    visibility: hidden;
+    transition: opacity .2s ease .24s, visibility 0s linear .24s;
+  }
+  .water-scene .scene-single { position: relative; display: inline-block; }
+  .water-scene .scene-single img { width: 460px; height: auto; display: block; }
+  @keyframes dropFallImg {
+    0% { transform: translate(0,0) rotate(-7deg); opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(30px,24px) rotate(-7deg); opacity: 0; }
+  }
+  .water-scene .drop {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 0 50% 50% 50%;
+    background: #6bb7d9;
+    animation: dropFallImg 1s ease-in infinite;
+  }
+  .water-scene .drop.d2 { animation-delay: .18s; }
+  .water-scene .drop.d3 { animation-delay: .36s; }
+  .water-scene .drop.d4 { animation-delay: .54s; }
+  .water-scene .drop.d5 { animation-delay: .1s; }
+  .water-scene .drop.d6 { animation-delay: .28s; }
+  .water-scene .drop.d7 { animation-delay: .46s; }
+  .water-scene .drop.d8 { animation-delay: .64s; }
+
+  .bslide.overlay { background: rgba(23,36,26,.55); }
+  .bslide.overlay .popup-img {
+    max-width: 78%;
+    max-height: 78%;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 20px 44px rgba(0,0,0,.35);
+  }
+
+  /* --- story timeline (slides 3 & 4) --- */
+  .timeline { position: relative; display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 17px;
+    bottom: 17px;
+    width: 2px;
+    background: var(--line);
+  }
+  .beat { display: flex; gap: 16px; align-items: flex-start; position: relative; }
+  .beat .dot {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 2px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .beat.veto .dot { background: var(--red); }
+  .beat.fix .dot { background: var(--green); }
+  .beat .card {
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 17px;
+    line-height: 1.4;
+    box-shadow: 0 8px 20px rgba(29,74,36,.08), 0 2px 6px rgba(0,0,0,.04);
+  }
+  .beat.veto .card { border-left-color: var(--red); }
+  .beat.fix .card { border-left-color: var(--green); }
+  .beat.find .dot { background: var(--muted); }
+  .beat.find .card { border-left-color: var(--muted); }
+  .beat .card strong { color: var(--green-dark); }
+  .beat .card code { font-size: 14px; color: var(--muted); }
+  .quote { font-style: italic; color: var(--muted); }
+
+  /* --- slide 3 & 4: shared bottom line --- */
+  .bottom-line {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* --- slide 4: timeline + evidence panel, before/after prompt cards --- */
+  .split-row { display: flex; gap: 24px; align-items: flex-start; }
+  .split-row .timeline { flex: 1 1 58%; margin-top: 0; }
+  .evidence {
+    flex: 1 1 38%;
+    margin-top: 6px;
+    background: var(--green-dark);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 20px rgba(29,74,36,.16), 0 2px 6px rgba(0,0,0,.06);
+  }
+  .evidence-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9bcf9f;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .evidence-line {
+    font-family: 'SFMono-Regular', Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #e3f3e5;
+  }
+  .evidence-line .hash { color: #9bcf9f; font-weight: 700; margin-right: 6px; }
+  .prompt-cards { display: flex; gap: 20px; margin-top: 18px; }
+  .prompt-card {
+    flex: 1;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 18px;
+    box-shadow: 0 8px 20px rgba(29,74,36,.08), 0 2px 6px rgba(0,0,0,.04);
+  }
+  .prompt-card.bad { border-left-color: var(--red); }
+  .prompt-card.good { border-left-color: var(--green); }
+  .prompt-card .pc-icon {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .prompt-card.bad .pc-icon { background: var(--red); }
+  .prompt-card.good .pc-icon { background: var(--green); }
+  .prompt-card .pc-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .prompt-card .pc-text { font-size: 15px; color: var(--ink); }
+  .prompt-card .pc-note { font-size: 11px; font-style: italic; color: var(--muted); margin-top: 4px; }
+
+  /* --- feature cards (slide 5) --- */
+  .cards { display: flex; gap: 22px; }
+  .card2 {
+    flex: 1;
+    background: linear-gradient(165deg, #ffffff 0%, var(--green-bg) 230%);
+    border: 2px solid var(--green-dark);
+    border-top: 6px solid var(--green-dark);
+    border-radius: 16px;
+    padding: 24px 20px 26px;
+    box-shadow: 0 16px 34px rgba(29,74,36,.16), 0 2px 8px rgba(0,0,0,.05);
+  }
+  .card2 .icon { width: 58px; height: auto; margin-bottom: 12px; display: block; }
+  .cards > .card2:not(.card-viz) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 290px;
+  }
+  .card2 h3 {
+    font-size: 19px;
+    margin: 0 0 8px;
+    color: var(--green-dark);
+    border-top: 2px solid var(--green);
+    padding-top: 14px;
+  }
+  .card2 p { font-size: 15px; color: var(--muted); margin: 0; line-height: 1.45; }
+  .persona-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .persona-row .icon { margin-bottom: 0; flex: none; }
+  .card2 p.persona {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  /* --- bigger "what's next" cards with custom visuals --- */
+  .card-viz {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 387px;
+    padding: 25px 22px 27px;
+    position: relative;
+  }
+  .card-viz .viz {
+    height: 191px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    position: relative;
+    flex: none;
+  }
+  .card-viz h3 { font-size: 19px; position: relative; z-index: 1; }
+  .card-viz p { font-size: 14px; position: relative; z-index: 1; }
+  .card-viz .why {
+    font-size: 13px;
+    color: var(--green-dark);
+    margin: auto 0 0;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    position: relative;
+    z-index: 1;
+    min-height: 43px;
+    box-sizing: border-box;
+  }
+  .card-viz .why strong { color: var(--green); }
+  .card-viz .viz { position: relative; z-index: 1; }
+
+  .viz-history { flex-direction: column; gap: 6px; }
+  .viz-history .chart { width: 100%; height: 50px; }
+  .viz-history .growth { height: 72px; width: auto; }
+
+  .viz-seasons .wheel { width: 178px; height: 178px; }
+  .viz-seasons .wheel text { font-family: system-ui, sans-serif; }
+
+  .viz-cloud { position: relative; overflow: hidden; transform: scale(0.9); }
+  .viz-cloud svg { position: absolute; }
+
+  .closing { text-align: center; }
+  .closing .logo { display: flex; font-size: 42px; justify-content: center; margin-bottom: 20px; }
+  .closing a { font-size: 19px; font-weight: 600; color: var(--green); }
+  .closing .sub { margin-top: 10px; }
+  .closing .sub a { font-size: 15px; font-weight: 400; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <section>
+      <div class="content cover">
+        <span class="logo" aria-hidden="true">plant<span class="leaf"><svg viewBox="0 0 26 26" fill="none"><path d="M13 23C13 23 6 20.5 6 13.5C6 8.5 9.5 5 13 3C16.5 5 20 8.5 20 13.5C20 20.5 13 23 13 23Z" fill="currentColor"/><path d="M13 23V9" stroke="#1d4a24" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="care">care</span></span>
+        <h1>A watering tracker that lives in your real calendar</h1>
+      </div>
+    </section>
+
+    <section data-auto-animate>
+      <div class="content">
+        <span class="tag" data-id="tag">1 / 5 — for whom, and why</span>
+        <h2 data-id="heading">Still guessing when to <span class="accent">water your plants?</span></h2>
+        <p class="lede">I built it for myself — and for three kinds of plant owners:</p>
+        <div class="cards">
+          <div class="card2 fragment fade-up">
+            <div class="persona-row">
+              <svg class="icon" viewBox="0 0 200 140" fill="none"><g transform="translate(36.17 19.57) scale(0.6383)"><path d="M100 100 C100 78 100 60 100 44" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 78 C78 78 62 64 58 44 C82 44 98 56 100 78 Z" fill="#2f7d3a"/><path d="M100 66 C122 66 138 52 142 32 C118 32 102 44 100 66 Z" fill="#4d8b57"/><path d="M74 100 H126 L118 126 H82 Z" fill="#b5835a"/></g></svg>
+              <p class="persona">For the one who wants the best for every plant</p>
+            </div>
+            <h3>Know what each plant needs</h3>
+            <p>Every species comes with its own care sheet — light, humidity, toxicity, propagation — all in one place.</p>
+          </div>
+          <div class="card2 fragment fade-up">
+            <div class="persona-row">
+              <svg class="icon" viewBox="0 0 200 140" fill="none"><g transform="translate(26.83 13.66) scale(0.7317)"><path d="M100 118 C100 90 100 64 100 36" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 100 C70 100 50 78 46 48 C76 48 96 64 100 100 Z" fill="#2f7d3a"/><path d="M100 90 C130 90 150 68 154 38 C124 38 104 54 100 90 Z" fill="#4d8b57"/></g></svg>
+              <p class="persona">For the one whose plants are always "in danger"</p>
+            </div>
+            <h3>Keeps them alive</h3>
+            <p>Every time you water, the next date adjusts to how that plant actually reacts — not a fixed number per species.</p>
+          </div>
+          <div class="card2 fragment fade-up">
+            <div class="persona-row">
+              <svg class="icon" viewBox="0 0 200 140" fill="none"><g transform="translate(48.28 29.66) scale(0.5172)"><g fill="#4d8b57"><ellipse cx="100" cy="46" rx="16" ry="26"/><ellipse cx="128" cy="62" rx="16" ry="26" transform="rotate(60 128 62)"/><ellipse cx="128" cy="94" rx="16" ry="26" transform="rotate(120 128 94)"/><ellipse cx="100" cy="110" rx="16" ry="26" transform="rotate(180 100 110)"/><ellipse cx="72" cy="94" rx="16" ry="26" transform="rotate(240 72 94)"/><ellipse cx="72" cy="62" rx="16" ry="26" transform="rotate(300 72 62)"/></g><circle cx="100" cy="78" r="16" fill="#2f7d3a"/></g></svg>
+              <p class="persona">For the one with no time to track dates</p>
+            </div>
+            <h3>Fits your routine</h3>
+            <p>The reminder shows up in the Google Calendar you already check every day — not one more app to remember.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-auto-animate>
+      <div class="content">
+        <span class="tag" data-id="tag">2 / 5 — the demo</span>
+        <h2 data-id="heading">A real run</h2>
+        <div class="demo-stage">
+          <div class="intro-scene" id="intro">
+            <svg viewBox="0 0 200 140" fill="none"><g transform="translate(36.17 19.57) scale(0.6383)"><path d="M100 100 C100 78 100 60 100 44" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 78 C78 78 62 64 58 44 C82 44 98 56 100 78 Z" fill="#2f7d3a"/><path d="M100 66 C122 66 138 52 142 32 C118 32 102 44 100 66 Z" fill="#4d8b57"/><path d="M74 100 H126 L118 126 H82 Z" fill="#b5835a"/></g></svg>
+            <p>A new plant just arrived home.</p>
+          </div>
+          <div class="monitor" id="monitor">
+            <div class="bezel">
+              <div class="frame browser-frame">
+                <div class="bar"><span></span><span></span><span></span></div>
+                <div class="bstage">
+                  <div class="bslide fragment" data-fragment-index="0" data-hide="intro">
+                    <span class="label">Add Monstera</span>
+                    <div class="imgwrap">
+                      <img src="../images/add-monstera.png" alt="Add-plant form for Monstera, asking about light, pot and soil to personalize the watering estimate">
+                      <span class="click-point" style="top:93.8%;left:15.9%"><svg class="cursor-arrow" viewBox="0 0 24 24"><path d="M3 2 L3 19 L7.5 15.2 L10 21 L13 19.7 L10.3 13.8 L16 13.8 Z" fill="#fff" stroke="#23302a" stroke-width="1.3" stroke-linejoin="round"/></svg><span class="ring"></span></span>
+                    </div>
+                  </div>
+                  <div class="bslide fragment" data-fragment-index="1">
+                    <span class="label">Its full profile</span>
+                    <img src="../images/plant-details.png" alt="Monstera's full details: light, watering interval, toxicity, humidity, propagation">
+                  </div>
+                  <div class="bslide fragment" data-fragment-index="5" data-show="monitor" data-hide="phone">
+                    <span class="label">Into the Upcoming list</span>
+                    <img src="../images/upcoming-view.png" alt="The real Upcoming list, with Monstera sorted to the top as due today">
+                  </div>
+                  <div class="bslide fragment" data-fragment-index="6">
+                    <span class="label">Watered — feedback</span>
+                    <div class="imgwrap">
+                      <img src="../images/watering-status.png" alt="Monstera's card: due today, with a Watered button">
+                      <span class="click-point" style="top:91.0%;left:60.0%"><svg class="cursor-arrow" viewBox="0 0 24 24"><path d="M3 2 L3 19 L7.5 15.2 L10 21 L13 19.7 L10.3 13.8 L16 13.8 Z" fill="#fff" stroke="#23302a" stroke-width="1.3" stroke-linejoin="round"/></svg><span class="ring"></span></span>
+                    </div>
+                  </div>
+                  <div class="bslide overlay fragment" data-fragment-index="7">
+                    <img class="popup-img" src="../images/watered-feedback.png" alt="The real feedback popup after watering: How did it go? Soil was still wet / Leaf was drooping / Right on time">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="neck"></div>
+            <div class="base"></div>
+          </div>
+          <div class="phone fragment" id="phone" data-fragment-index="1">
+            <div class="notch"></div>
+            <div class="pscreen">
+              <img src="../images/calendar-phone.png" alt="A Google Calendar day view with one watering task: Water Monstera">
+            </div>
+            <div class="notif fragment" data-fragment-index="3">Time to water — 1 task due</div>
+          </div>
+          <div class="title-card fragment fade-in-then-out" data-fragment-index="2" data-hide="monitor">1 week later…</div>
+          <div class="water-scene fragment fade-in-then-out" data-fragment-index="4">
+            <div class="scene-single">
+              <img src="../images/watering-demo.png" alt="A watering can pouring water onto a potted plant">
+              <span class="drop d1" style="left:258px;top:140px"></span>
+              <span class="drop d5" style="left:274px;top:150px;width:7px;height:7px"></span>
+              <span class="drop d2" style="left:268px;top:165px"></span>
+              <span class="drop d6" style="left:292px;top:160px"></span>
+              <span class="drop d3" style="left:300px;top:180px;width:8px;height:8px"></span>
+              <span class="drop d7" style="left:316px;top:170px"></span>
+              <span class="drop d4" style="left:322px;top:198px;width:7px;height:7px"></span>
+              <span class="drop d8" style="left:340px;top:190px"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-auto-animate>
+      <div class="content">
+        <span class="tag" data-id="tag">3 / 5 — why it works</span>
+        <h2 data-id="heading">A check that shows I was in control</h2>
+        <p class="lede">Claude writes the code, but it can't use the app the way I do — it can't even see my Google Calendar. So I test every feature by hand before I call it done.</p>
+        <div class="timeline">
+          <div class="beat fix fragment fade-up"><div class="dot">AI</div><div class="card"><strong>Claude said:</strong> "Done — you can now upload a custom photo for each plant."</div></div>
+          <div class="beat veto fragment fade-up"><div class="dot">✕</div><div class="card"><strong>I tested it:</strong> the first photo worked. Replacing it with another .jpg silently failed — nothing happened, no error.</div></div>
+          <div class="beat find fragment fade-up"><div class="dot"><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="#fff" stroke-width="2"/><line x1="12.8" y1="12.8" x2="17.5" y2="17.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div><div class="card"><strong>I found the pattern:</strong> it only broke when the new photo had the same file type as the old one.</div></div>
+          <div class="beat fix fragment fade-up"><div class="dot">✓</div><div class="card"><strong>Fixed and re-tested</strong> every combination. <code>0bbc9ac</code></div></div>
+        </div>
+        <p class="bottom-line fragment fade-up">Same rule behind the demo you just saw: add a plant → task appears on my phone · tick it off → next date moves · delete it → task disappears.</p>
+      </div>
+    </section>
+
+    <section data-auto-animate>
+      <div class="content">
+        <span class="tag" data-id="tag">4 / 5 — what I learned</span>
+        <h2 data-id="heading">Be precise, or the AI decides for you</h2>
+        <p class="lede">I asked: "put a motivational tip in the header." I didn't say where or how — so Claude decided, alone, three times.</p>
+        <div class="split-row">
+          <div class="timeline">
+            <div class="beat veto fragment fade-up"><div class="dot">1</div><div class="card">Placed between the header and the toolbar → broke the layout I'd just approved. <code>e527b30</code></div></div>
+            <div class="beat veto fragment fade-up"><div class="dot">2</div><div class="card">Moved above the header → floating, attached to nothing. <span class="quote">"looks completely silly."</span> <code>9c87a10</code></div></div>
+            <div class="beat veto fragment fade-up"><div class="dot">3</div><div class="card">Nested inside the header, no background → the change was invisible. <span class="quote">"Nothing happened."</span> <code>06c917d</code></div></div>
+            <div class="beat fix fragment fade-up"><div class="dot">✓</div><div class="card">Then I spelled out the exact layout → right the first time. <code>99d5ab8</code></div></div>
+          </div>
+          <div class="evidence fragment fade-up">
+            <div class="evidence-label">git log</div>
+            <div class="evidence-line"><span class="hash">e527b30</span> Implement add-daily-tip: a rotating plant-themed message on every page</div>
+            <div class="evidence-line"><span class="hash">9c87a10</span> Move the daily tip above the app-bar instead of below it</div>
+            <div class="evidence-line"><span class="hash">06c917d</span> Nest the daily tip inside the app-bar instead of floating above it</div>
+            <div class="evidence-line"><span class="hash">99d5ab8</span> Put the daily tip back on one row with the logo and nav</div>
+          </div>
+        </div>
+        <div class="prompt-cards fragment fade-up">
+          <div class="prompt-card bad"><span class="pc-icon">✕</span><div><div class="pc-label">Before</div><div class="pc-text">"put a motivational tip in the header"</div></div></div>
+          <div class="prompt-card good"><span class="pc-icon">✓</span><div><div class="pc-label">After</div><div class="pc-text">Keep the app-bar transparent; put the tip back on one row with the logo and nav, centered.</div><div class="pc-note">(reconstructed from the commit — exact wording not recorded)</div></div></div>
+        </div>
+        <p class="bottom-line fragment fade-up">Since then: every UI request I write says where, what it's attached to, and how it should look.</p>
+      </div>
+    </section>
+
+    <section data-auto-animate>
+      <div class="content">
+        <span class="tag" data-id="tag">5 / 5 — what's next</span>
+        <h2 data-id="heading">What's next</h2>
+        <div class="cards">
+          <div class="card2 card-viz fragment fade-up">
+            <div class="viz viz-history">
+              <svg class="chart" viewBox="0 0 200 64" fill="none">
+                <rect x="4" y="36" width="26" height="28" rx="6" fill="#cdeccf"/>
+                <rect x="40" y="26" width="26" height="38" rx="6" fill="#9bcf9f"/>
+                <rect x="76" y="16" width="26" height="48" rx="6" fill="#4d8b57"/>
+                <rect x="112" y="8" width="26" height="56" rx="6" fill="#2f7d3a"/>
+                <rect x="148" y="0" width="26" height="64" rx="6" fill="#1d4a24"/>
+              </svg>
+              <svg class="growth" viewBox="0 0 330 100" fill="none">
+                <g transform="translate(23 34.72) scale(0.32)">
+                  <path d="M100 100 C100 78 100 60 100 44" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  <path d="M100 78 C78 78 62 64 58 44 C82 44 98 56 100 78 Z" fill="#2f7d3a"/>
+                  <path d="M100 66 C122 66 138 52 142 32 C118 32 102 44 100 66 Z" fill="#4d8b57"/>
+                  <path d="M74 100 H126 L118 126 H82 Z" fill="#b5835a"/>
+                </g>
+                <path d="M95 60 L220 60 M205 48 L220 60 L205 72" stroke="#2f7d3a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <g transform="translate(213 3.12) scale(0.72)">
+                  <path d="M100 100 C100 78 100 60 100 44" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/>
+                  <path d="M100 78 C78 78 62 64 58 44 C82 44 98 56 100 78 Z" fill="#2f7d3a"/>
+                  <path d="M100 66 C122 66 138 52 142 32 C118 32 102 44 100 66 Z" fill="#4d8b57"/>
+                  <path d="M74 100 H126 L118 126 H82 Z" fill="#b5835a"/>
+                </g>
+              </svg>
+            </div>
+            <h3>Care history &amp; charts</h3>
+            <p>Past waterings and a photo timeline, visualized over time.</p>
+            <p class="why"><strong>Why:</strong> proof your routine is actually working.</p>
+          </div>
+          <div class="card2 card-viz fragment fade-up">
+            <div class="viz viz-seasons">
+              <svg class="wheel" viewBox="0 0 120 120">
+                <path d="M60,8 A52,52 0 0 1 112,60 L90,60 A30,30 0 0 0 60,30 Z" fill="#bfe3c2"/>
+                <path d="M112,60 A52,52 0 0 1 60,112 L60,90 A30,30 0 0 0 90,60 Z" fill="#2f7d3a"/>
+                <path d="M60,112 A52,52 0 0 1 8,60 L30,60 A30,30 0 0 0 60,90 Z" fill="#d98a4a"/>
+                <path d="M8,60 A52,52 0 0 1 60,8 L60,30 A30,30 0 0 0 30,60 Z" fill="#a9c4d1"/>
+                <text x="89" y="32" font-size="18" text-anchor="middle" dominant-baseline="central">🌱</text>
+                <text x="89" y="89" font-size="18" text-anchor="middle" dominant-baseline="central">☀️</text>
+                <text x="31" y="89" font-size="18" text-anchor="middle" dominant-baseline="central">🍂</text>
+                <text x="31" y="31" font-size="18" text-anchor="middle" dominant-baseline="central">❄️</text>
+                <circle cx="60" cy="60" r="27" fill="#fff"/>
+                <text x="60" y="61" font-size="18" text-anchor="middle" dominant-baseline="central" fill="#2f7d3a">↻</text>
+              </svg>
+            </div>
+            <h3>Season-aware correction</h3>
+            <p>Adjust each plant's interval by season, not one fixed number all year.</p>
+            <p class="why"><strong>Why:</strong> no single number fits every season.</p>
+          </div>
+          <div class="card2 card-viz fragment fade-up">
+            <div class="viz viz-cloud">
+              <svg style="top:19.34%;left:28.33%;width:130px;transform:rotate(-8deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(36.17 19.57) scale(0.6383)"><path d="M100 100 C100 78 100 60 100 44" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 78 C78 78 62 64 58 44 C82 44 98 56 100 78 Z" fill="#2f7d3a"/><path d="M100 66 C122 66 138 52 142 32 C118 32 102 44 100 66 Z" fill="#4d8b57"/><path d="M74 100 H126 L118 126 H82 Z" fill="#b5835a"/></g></svg>
+              <svg style="top:1.38%;left:46.23%;width:118px;transform:rotate(0deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(37.5 22.5) scale(0.625)"><path d="M100 124 C100 90 100 56 100 28" stroke="#1d4a24" stroke-width="4" fill="none" stroke-linecap="round"/><g stroke="#2f7d3a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M100 100 C84 92 72 94 62 102"/><path d="M100 100 C116 92 128 94 138 102"/><path d="M100 82 C86 75 76 77 68 84"/><path d="M100 82 C114 75 124 77 132 84"/><path d="M100 64 C88 58 80 60 74 66"/><path d="M100 64 C112 58 120 60 126 66"/><path d="M100 46 C92 41 86 43 82 48"/><path d="M100 46 C108 41 114 43 118 48"/></g></g></svg>
+              <svg style="top:32.12%;left:55.25%;width:96px;transform:rotate(6deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(40 22) scale(0.6)"><rect x="86" y="30" width="28" height="92" rx="14" fill="#2f7d3a"/><path d="M86 56 C62 56 58 72 58 84 C58 92 66 92 66 84 L66 64 C66 58 74 56 86 56 Z" fill="#4d8b57"/><path d="M114 70 C138 70 142 84 142 96 C142 104 134 104 134 96 L134 78 C134 72 126 70 114 70 Z" fill="#4d8b57"/><rect x="78" y="118" width="44" height="12" rx="3" fill="#b5835a"/></g></svg>
+              <svg style="top:52.3%;left:41.46%;width:96px;transform:rotate(-2deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(44.44 31.11) scale(0.5556)"><path d="M100 124 C100 104 100 86 100 70" stroke="#b5835a" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#2f7d3a"><ellipse cx="100" cy="50" rx="10" ry="34"/><ellipse cx="128" cy="56" rx="10" ry="34" transform="rotate(35 128 56)"/><ellipse cx="146" cy="76" rx="10" ry="34" transform="rotate(65 146 76)"/><ellipse cx="72" cy="56" rx="10" ry="34" transform="rotate(-35 72 56)"/><ellipse cx="54" cy="76" rx="10" ry="34" transform="rotate(-65 54 76)"/></g></g></svg>
+              <svg style="top:49.43%;left:21.94%;width:90px;transform:rotate(15deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(48.28 29.66) scale(0.5172)"><g fill="#4d8b57"><ellipse cx="100" cy="46" rx="16" ry="26"/><ellipse cx="128" cy="62" rx="16" ry="26" transform="rotate(60 128 62)"/><ellipse cx="128" cy="94" rx="16" ry="26" transform="rotate(120 128 94)"/><ellipse cx="100" cy="110" rx="16" ry="26" transform="rotate(180 100 110)"/><ellipse cx="72" cy="94" rx="16" ry="26" transform="rotate(240 72 94)"/><ellipse cx="72" cy="62" rx="16" ry="26" transform="rotate(300 72 62)"/></g><circle cx="100" cy="78" r="16" fill="#2f7d3a"/></g></svg>
+              <svg style="top:27.93%;left:13.54%;width:90px;transform:rotate(11deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(40 25.6) scale(0.6)"><path d="M100 124 C100 106 100 90 100 74" stroke="#2f7d3a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 100 C86 96 76 100 70 108" stroke="#2f7d3a" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#e07a9a"><ellipse cx="100" cy="46" rx="13" ry="22"/><ellipse cx="124" cy="62" rx="13" ry="22" transform="rotate(72 124 62)"/><ellipse cx="115" cy="88" rx="13" ry="22" transform="rotate(144 115 88)"/><ellipse cx="85" cy="88" rx="13" ry="22" transform="rotate(216 85 88)"/><ellipse cx="76" cy="62" rx="13" ry="22" transform="rotate(288 76 62)"/></g><circle cx="100" cy="68" r="12" fill="#f4c23a"/></g></svg>
+              <svg style="top:10.62%;left:24.72%;width:82px;transform:rotate(7deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(10.79 33.7) scale(0.8921)"><path d="M30 40 C55 60 55 60 80 40 C105 20 105 20 130 40 C155 60 155 60 175 42" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#2f7d3a"><ellipse cx="55" cy="50" rx="14" ry="20" transform="rotate(-30 55 50)"/><ellipse cx="105" cy="30" rx="14" ry="20" transform="rotate(15 105 30)"/><ellipse cx="155" cy="50" rx="14" ry="20" transform="rotate(-20 155 50)"/></g><g fill="#4d8b57"><ellipse cx="80" cy="40" rx="12" ry="18" transform="rotate(40 80 40)"/><ellipse cx="130" cy="40" rx="12" ry="18" transform="rotate(-40 130 40)"/></g></g></svg>
+              <svg style="top:8.4%;left:8.66%;width:82px;transform:rotate(11deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(26.83 13.66) scale(0.7317)"><path d="M100 118 C100 90 100 64 100 36" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 100 C70 100 50 78 46 48 C76 48 96 64 100 100 Z" fill="#2f7d3a"/><path d="M100 90 C130 90 150 68 154 38 C124 38 104 54 100 90 Z" fill="#4d8b57"/></g></svg>
+              <svg style="top:56.2%;left:63.96%;width:76px;transform:rotate(4deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(36.17 19.57) scale(0.6383)"><path d="M100 100 C100 78 100 60 100 44" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 78 C78 78 62 64 58 44 C82 44 98 56 100 78 Z" fill="#2f7d3a"/><path d="M100 66 C122 66 138 52 142 32 C118 32 102 44 100 66 Z" fill="#4d8b57"/><path d="M74 100 H126 L118 126 H82 Z" fill="#b5835a"/></g></svg>
+              <svg style="top:0.16%;left:37.45%;width:76px;transform:rotate(-9deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(37.5 22.5) scale(0.625)"><path d="M100 124 C100 90 100 56 100 28" stroke="#1d4a24" stroke-width="4" fill="none" stroke-linecap="round"/><g stroke="#2f7d3a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M100 100 C84 92 72 94 62 102"/><path d="M100 100 C116 92 128 94 138 102"/><path d="M100 82 C86 75 76 77 68 84"/><path d="M100 82 C114 75 124 77 132 84"/><path d="M100 64 C88 58 80 60 74 66"/><path d="M100 64 C112 58 120 60 126 66"/><path d="M100 46 C92 41 86 43 82 48"/><path d="M100 46 C108 41 114 43 118 48"/></g></g></svg>
+              <svg style="top:52.87%;left:8.13%;width:70px;transform:rotate(6deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(40 22) scale(0.6)"><rect x="86" y="30" width="28" height="92" rx="14" fill="#2f7d3a"/><path d="M86 56 C62 56 58 72 58 84 C58 92 66 92 66 84 L66 64 C66 58 74 56 86 56 Z" fill="#4d8b57"/><path d="M114 70 C138 70 142 84 142 96 C142 104 134 104 134 96 L134 78 C134 72 126 70 114 70 Z" fill="#4d8b57"/><rect x="78" y="118" width="44" height="12" rx="3" fill="#b5835a"/></g></svg>
+              <svg style="top:24.69%;left:71.37%;width:70px;transform:rotate(0deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(44.44 31.11) scale(0.5556)"><path d="M100 124 C100 104 100 86 100 70" stroke="#b5835a" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#2f7d3a"><ellipse cx="100" cy="50" rx="10" ry="34"/><ellipse cx="128" cy="56" rx="10" ry="34" transform="rotate(35 128 56)"/><ellipse cx="146" cy="76" rx="10" ry="34" transform="rotate(65 146 76)"/><ellipse cx="72" cy="56" rx="10" ry="34" transform="rotate(-35 72 56)"/><ellipse cx="54" cy="76" rx="10" ry="34" transform="rotate(-65 54 76)"/></g></g></svg>
+              <svg style="top:38.93%;left:2.36%;width:68px;transform:rotate(12deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(48.28 29.66) scale(0.5172)"><g fill="#4d8b57"><ellipse cx="100" cy="46" rx="16" ry="26"/><ellipse cx="128" cy="62" rx="16" ry="26" transform="rotate(60 128 62)"/><ellipse cx="128" cy="94" rx="16" ry="26" transform="rotate(120 128 94)"/><ellipse cx="100" cy="110" rx="16" ry="26" transform="rotate(180 100 110)"/><ellipse cx="72" cy="94" rx="16" ry="26" transform="rotate(240 72 94)"/><ellipse cx="72" cy="62" rx="16" ry="26" transform="rotate(300 72 62)"/></g><circle cx="100" cy="78" r="16" fill="#2f7d3a"/></g></svg>
+              <svg style="top:45.24%;left:74.86%;width:68px;transform:rotate(-8deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(40 25.6) scale(0.6)"><path d="M100 124 C100 106 100 90 100 74" stroke="#2f7d3a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 100 C86 96 76 100 70 108" stroke="#2f7d3a" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#e07a9a"><ellipse cx="100" cy="46" rx="13" ry="22"/><ellipse cx="124" cy="62" rx="13" ry="22" transform="rotate(72 124 62)"/><ellipse cx="115" cy="88" rx="13" ry="22" transform="rotate(144 115 88)"/><ellipse cx="85" cy="88" rx="13" ry="22" transform="rotate(216 85 88)"/><ellipse cx="76" cy="62" rx="13" ry="22" transform="rotate(288 76 62)"/></g><circle cx="100" cy="68" r="12" fill="#f4c23a"/></g></svg>
+              <svg style="top:9.6%;left:73.69%;width:66px;transform:rotate(12deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(10.79 33.7) scale(0.8921)"><path d="M30 40 C55 60 55 60 80 40 C105 20 105 20 130 40 C155 60 155 60 175 42" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#2f7d3a"><ellipse cx="55" cy="50" rx="14" ry="20" transform="rotate(-30 55 50)"/><ellipse cx="105" cy="30" rx="14" ry="20" transform="rotate(15 105 30)"/><ellipse cx="155" cy="50" rx="14" ry="20" transform="rotate(-20 155 50)"/></g><g fill="#4d8b57"><ellipse cx="80" cy="40" rx="12" ry="18" transform="rotate(40 80 40)"/><ellipse cx="130" cy="40" rx="12" ry="18" transform="rotate(-40 130 40)"/></g></g></svg>
+              <svg style="top:34.43%;left:39.0%;width:66px;transform:rotate(12deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(26.83 13.66) scale(0.7317)"><path d="M100 118 C100 90 100 64 100 36" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 100 C70 100 50 78 46 48 C76 48 96 64 100 100 Z" fill="#2f7d3a"/><path d="M100 90 C130 90 150 68 154 38 C124 38 104 54 100 90 Z" fill="#4d8b57"/></g></svg>
+              <svg style="top:0.26%;left:21.94%;width:62px;transform:rotate(-5deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(36.17 19.57) scale(0.6383)"><path d="M100 100 C100 78 100 60 100 44" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 78 C78 78 62 64 58 44 C82 44 98 56 100 78 Z" fill="#2f7d3a"/><path d="M100 66 C122 66 138 52 142 32 C118 32 102 44 100 66 Z" fill="#4d8b57"/><path d="M74 100 H126 L118 126 H82 Z" fill="#b5835a"/></g></svg>
+              <svg style="top:70.09%;left:16.77%;width:62px;transform:rotate(2deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(37.5 22.5) scale(0.625)"><path d="M100 124 C100 90 100 56 100 28" stroke="#1d4a24" stroke-width="4" fill="none" stroke-linecap="round"/><g stroke="#2f7d3a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M100 100 C84 92 72 94 62 102"/><path d="M100 100 C116 92 128 94 138 102"/><path d="M100 82 C86 75 76 77 68 84"/><path d="M100 82 C114 75 124 77 132 84"/><path d="M100 64 C88 58 80 60 74 66"/><path d="M100 64 C112 58 120 60 126 66"/><path d="M100 46 C92 41 86 43 82 48"/><path d="M100 46 C108 41 114 43 118 48"/></g></g></svg>
+              <svg style="top:23.29%;left:0.57%;width:60px;transform:rotate(-4deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(40 22) scale(0.6)"><rect x="86" y="30" width="28" height="92" rx="14" fill="#2f7d3a"/><path d="M86 56 C62 56 58 72 58 84 C58 92 66 92 66 84 L66 64 C66 58 74 56 86 56 Z" fill="#4d8b57"/><path d="M114 70 C138 70 142 84 142 96 C142 104 134 104 134 96 L134 78 C134 72 126 70 114 70 Z" fill="#4d8b57"/><rect x="78" y="118" width="44" height="12" rx="3" fill="#b5835a"/></g></svg>
+              <svg style="top:71.41%;left:34.96%;width:60px;transform:rotate(-5deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(44.44 31.11) scale(0.5556)"><path d="M100 124 C100 104 100 86 100 70" stroke="#b5835a" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#2f7d3a"><ellipse cx="100" cy="50" rx="10" ry="34"/><ellipse cx="128" cy="56" rx="10" ry="34" transform="rotate(35 128 56)"/><ellipse cx="146" cy="76" rx="10" ry="34" transform="rotate(65 146 76)"/><ellipse cx="72" cy="56" rx="10" ry="34" transform="rotate(-35 72 56)"/><ellipse cx="54" cy="76" rx="10" ry="34" transform="rotate(-65 54 76)"/></g></g></svg>
+              <svg style="top:72.48%;left:76.07%;width:58px;transform:rotate(6deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(48.28 29.66) scale(0.5172)"><g fill="#4d8b57"><ellipse cx="100" cy="46" rx="16" ry="26"/><ellipse cx="128" cy="62" rx="16" ry="26" transform="rotate(60 128 62)"/><ellipse cx="128" cy="94" rx="16" ry="26" transform="rotate(120 128 94)"/><ellipse cx="100" cy="110" rx="16" ry="26" transform="rotate(180 100 110)"/><ellipse cx="72" cy="94" rx="16" ry="26" transform="rotate(240 72 94)"/><ellipse cx="72" cy="62" rx="16" ry="26" transform="rotate(300 72 62)"/></g><circle cx="100" cy="78" r="16" fill="#2f7d3a"/></g></svg>
+              <svg style="top:3.37%;left:1.47%;width:58px;transform:rotate(0deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(40 25.6) scale(0.6)"><path d="M100 124 C100 106 100 90 100 74" stroke="#2f7d3a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 100 C86 96 76 100 70 108" stroke="#2f7d3a" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#e07a9a"><ellipse cx="100" cy="46" rx="13" ry="22"/><ellipse cx="124" cy="62" rx="13" ry="22" transform="rotate(72 124 62)"/><ellipse cx="115" cy="88" rx="13" ry="22" transform="rotate(144 115 88)"/><ellipse cx="85" cy="88" rx="13" ry="22" transform="rotate(216 85 88)"/><ellipse cx="76" cy="62" rx="13" ry="22" transform="rotate(288 76 62)"/></g><circle cx="100" cy="68" r="12" fill="#f4c23a"/></g></svg>
+              <svg style="top:0.82%;left:68.06%;width:56px;transform:rotate(7deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(10.79 33.7) scale(0.8921)"><path d="M30 40 C55 60 55 60 80 40 C105 20 105 20 130 40 C155 60 155 60 175 42" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#2f7d3a"><ellipse cx="55" cy="50" rx="14" ry="20" transform="rotate(-30 55 50)"/><ellipse cx="105" cy="30" rx="14" ry="20" transform="rotate(15 105 30)"/><ellipse cx="155" cy="50" rx="14" ry="20" transform="rotate(-20 155 50)"/></g><g fill="#4d8b57"><ellipse cx="80" cy="40" rx="12" ry="18" transform="rotate(40 80 40)"/><ellipse cx="130" cy="40" rx="12" ry="18" transform="rotate(-40 130 40)"/></g></g></svg>
+              <svg style="top:73.54%;left:59.05%;width:56px;transform:rotate(13deg)" viewBox="0 0 200 140" fill="none"><g transform="translate(26.83 13.66) scale(0.7317)"><path d="M100 118 C100 90 100 64 100 36" stroke="#1d4a24" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 100 C70 100 50 78 46 48 C76 48 96 64 100 100 Z" fill="#2f7d3a"/><path d="M100 90 C130 90 150 68 154 38 C124 38 104 54 100 90 Z" fill="#4d8b57"/></g></svg>
+            </div>
+            <h3>A bigger catalog</h3>
+            <p>Grow the ~40–50 species hand-built list with more species and better care data.</p>
+            <p class="why"><strong>Why:</strong> every new plant starts from better data.</p>
+          </div>
+        </div>
+        <p class="bottom-line fragment fade-up">Now it runs locally, on my laptop, by design — this was built for me first. A hosted, multi-user version is a longer-term possibility.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="content closing">
+        <span class="logo" aria-hidden="true">plant<span class="leaf"><svg viewBox="0 0 26 26" fill="none"><path d="M13 23C13 23 6 20.5 6 13.5C6 8.5 9.5 5 13 3C16.5 5 20 8.5 20 13.5C20 20.5 13 23 13 23Z" fill="currentColor"/><path d="M13 23V9" stroke="#1d4a24" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="care">care</span></span>
+        <a href="https://github.com/esst-prog2/plant_care" target="_blank" rel="noopener">github.com/esst-prog2/plant_care</a>
+        <p class="sub"><a href="https://esst-prog2.github.io/plant_care/" target="_blank" rel="noopener">esst-prog2.github.io/plant_care</a></p>
+      </div>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0.06,
+    minScale: 0.2,
+    maxScale: 1.5,
+    center: false,
+    hash: true,
+    controls: true,
+    progress: true,
+    transition: 'fade'
+  });
+
+  function applyMarker(el, isForward) {
+    var showIds = (el.dataset.show || '').split(/\s+/).filter(Boolean);
+    var hideIds = (el.dataset.hide || '').split(/\s+/).filter(Boolean);
+    var toShow = isForward ? showIds : hideIds;
+    var toHide = isForward ? hideIds : showIds;
+    toShow.forEach(function (id) {
+      var t = document.getElementById(id);
+      if (t) t.classList.remove('js-hidden');
+    });
+    toHide.forEach(function (id) {
+      var t = document.getElementById(id);
+      if (t) t.classList.add('js-hidden');
+    });
+  }
+  Reveal.on('fragmentshown', function (e) {
+    if (e.fragment.dataset.show || e.fragment.dataset.hide) applyMarker(e.fragment, true);
+  });
+  Reveal.on('fragmenthidden', function (e) {
+    if (e.fragment.dataset.show || e.fragment.dataset.hide) applyMarker(e.fragment, false);
+  });
+</script>
+</body>
+</html>
